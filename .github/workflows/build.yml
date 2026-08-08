@@ -58,7 +58,7 @@ jobs:
     - name: Install Fedora build dependencies
       if: startsWith(matrix.os, 'fedora')
       run: |
-        dnf -y install gcc meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel readline-devel
+        dnf -y install gcc gcc-c++ meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel readline-devel
         useradd build
 
     - uses: actions/checkout@v6
