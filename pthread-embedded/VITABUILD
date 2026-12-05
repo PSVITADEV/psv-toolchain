@@ -1,0 +1,44 @@
+pkgname=pthread-embedded
+pkgver=20260813
+pkgrel=1
+pkgdesc="Multi-threading library for PS Vita."
+arch=(
+  "alpine_x86_64"
+  "ubuntu_x86_64"
+  "ubuntu_aarch64"
+  "debian_x86_64"
+  "fedora_x86_64"
+  "macos_x86_64"
+  "macos_arm64"
+)
+url="https://psvitadev.github.io/"
+license=(
+  'GPL-3.0-or-later WITH GCC-exception-3.1'
+  'GFDL-1.3-or-later'
+)
+groups=('psp-toolchain')
+depends=('psv-binutils' 'newlib')
+makedepends=('psv-gcc-bootstrap')
+optdepends=()
+provides=()
+source=(
+  "git+https://github.com/PSVITADEV/pthread-embedded.git#commit=11d2e5722d98c86f33c908fc47b2cf6e55205db5"
+)
+sha256sums=(
+  "SKIP"
+)
+
+build() {
+  cd pthread-embedded/platform/vita
+  VITASDK="${PSVITADEV}" make -j $(getconf _NPROCESSORS_ONLN) all
+}
+
+package() {
+  cd pthread-embedded/platform/vita
+  mkdir -p "${pkgdir}/arm-vita-eabi/include/sys/"
+  mkdir -p "${pkgdir}/arm-vita-eabi/include/bits/"
+  VITASDK=${pkgdir} make install
+
+  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/$pkgname"
+  cp ../../COPYING.* ../../README.md "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+}

@@ -1,0 +1,75 @@
+pkgname=newlib
+pkgver=20250619
+pkgrel=1
+pkgdesc="C library for PSP."
+arch=(
+  "alpine_x86_64"
+  "ubuntu_x86_64"
+  "ubuntu_aarch64"
+  "debian_x86_64"
+  "fedora_x86_64"
+  "macos_x86_64"
+  "macos_arm64"
+)
+url="https://PSVITADEV.github.io/"
+license=('BSD')
+groups=('psp-toolchain')
+depends=('psv-binutils')
+makedepends=('psv-gcc-bootstrap')
+optdepends=()
+provides=()
+source=(
+  "git+https://github.com/PSVITADEV/newlib.git#commit=2e428297c0b6aefd830c5a75a7daa7e774562a42"
+)
+sha256sums=(
+  "SKIP"
+)
+
+build() {
+  cd "newlib"
+
+  TARG_XTRA_OPTS=""
+  if [ "$(uname -s)" = "Darwin" ]; then
+    TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-mpc=$(brew --prefix libmpc) --with-system-zlib"
+  fi
+
+  rm -rf build && mkdir build && cd build
+
+  CFLAGS_FOR_TARGET="-g -O2 -ffunction-sections -fdata-sections" \
+  ../configure \
+    --target="arm-vita-eabi" \
+    --prefix="/" \
+    --with-build-sysroot="/arm-vita-eabi" \
+    --enable-newlib-io-long-long \
+    --enable-newlib-register-fini \
+    --disable-newlib-supplied-syscalls \
+    --enable-newlib-long-time_t \
+    --disable-nls \
+    --enable-newlib-iconv \
+    --enable-newlib-mb \
+	  $TARG_XTRA_OPTS
+
+  make -j $(getconf _NPROCESSORS_ONLN) all
+}
+
+package() {
+  cd newlib/build
+  make DESTDIR="${pkgdir}" install
+
+  cd ..
+  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING.LIBGLOSS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING.NEWLIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING3" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING3.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "MAINTAINERS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+
+  # Remove files that pthread-embedded would overwrite
+  rm "${pkgdir}/arm-vita-eabi/include/pthread.h"
+  rm "${pkgdir}/arm-vita-eabi/include/sched.h"
+  rm "${pkgdir}/arm-vita-eabi/include/sys/_pthreadtypes.h"
+  rm "${pkgdir}/arm-vita-eabi/include/sys/sched.h"
+  rm "${pkgdir}/arm-vita-eabi/include/bits/posix_opt.h"
+}

@@ -1,0 +1,74 @@
+pkgname=psv-gcc-bootstrap
+pkgver=16.2.0
+pkgrel=1
+pkgdesc="Binutils and GDB with PS Vita patches applied."
+arch=(
+  "alpine_x86_64"
+  "debian_x86_64"
+  "fedora_x86_64"
+  "macos_arm64"
+  "macos_x86_64"
+  "ubuntu_aarch64"
+  "ubuntu_x86_64"
+)
+url="https://github.com/PSVITADEV"
+license=('GPL-2.0-only')
+groups=('psv-toolchain')
+depends=('psv-binutils')
+makedepends=()
+optdepends=()
+provides=()
+source=("gcc::git+https://github.com/PSVITADEV/psv-gcc.git#branch=gcc-${pkgver}-vita")
+sha256sums=("SKIP")
+
+build() {
+  cd "gcc"
+
+  TARG_XTRA_OPTS=""
+  if [ "$(uname -s)" -eq "Darwin" ]; then
+    TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-mpc=$(brew --prefix libmpc) --with-system-zlib"
+  fi
+
+  rm -rf build && mkdir build && cd build
+
+  ../configure \
+    --quiet \
+    --prefix="/" \
+    --target="arm-vita-eabi" \
+    --enable-languages="c" \
+    --disable-decimal-float \
+    --with-float=hard \
+    --disable-multilib \
+    --with-arch=armv7-a \
+    --with-tune=cortex-a9 \
+    --with-fpu=neon \
+    --with-headers=no \
+    --without-newlib \
+    --disable-libgcc \
+    --disable-shared \
+    --disable-threads \
+    --disable-libssp \
+    --disable-libgomp \
+    --disable-libmudflap \
+    --disable-libquadmath \
+    --disable-nls \
+    $TARG_XTRA_OPTS
+
+  make -j $(getconf _NPROCESSORS_ONLN) all-gcc
+}
+
+package() {
+  cd gcc/build
+  make DESTDIR="${pkgdir}" install-gcc
+
+  cd ..
+  mkdir -m 755 -p "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING.LIB" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING.RUNTIME" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING3" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING3.LIB" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "MAINTAINERS" "$pkgdir/share/licenses/$pkgname"
+
+  rm -f "${pkgdir}/share/info/dir"
+}
