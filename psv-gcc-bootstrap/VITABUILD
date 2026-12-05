@@ -32,26 +32,21 @@ build() {
   rm -rf build && mkdir build && cd build
 
   ../configure \
-    --quiet \
-    --prefix="/" \
     --target="arm-vita-eabi" \
+    --prefix="/" \
+    --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
+    --with-native-system-header-dir="${PSVITADEV}/arm-vita-eabi/" \
     --enable-languages="c" \
-    --disable-decimal-float \
-    --with-float=hard \
-    --disable-multilib \
-    --with-arch=armv7-a \
-    --with-tune=cortex-a9 \
-    --with-fpu=neon \
-    --with-headers=no \
-    --without-newlib \
-    --disable-libgcc \
     --disable-shared \
-    --disable-threads \
-    --disable-libssp \
-    --disable-libgomp \
-    --disable-libmudflap \
-    --disable-libquadmath \
     --disable-nls \
+    --disable-multilib \
+    --with-arch="armv7-a" \
+    --with-tune="cortex-a9" \
+    --with-fpu="neon" \
+    --with-float="hard" \
+    --with-mode="thumb" \
+    --disable-threads \
+    --without-headers \
     $TARG_XTRA_OPTS
 
   make -j $(getconf _NPROCESSORS_ONLN) all-gcc

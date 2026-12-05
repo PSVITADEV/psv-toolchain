@@ -1,6 +1,6 @@
 pkgname=psv-gcc
-pkgver=0.1
-pkgrel=2
+pkgver=16.2.0
+pkgrel=1
 pkgdesc="Binutils and GDB with PS Vita patches applied."
 arch=(
   "alpine_x86_64"
@@ -11,24 +11,64 @@ arch=(
   "ubuntu_aarch64"
   "ubuntu_x86_64"
 )
-url="https://github.com/pspdev/binutils-gdb"
+url="https://github.com/PSVITADEV"
 license=('GPL-2.0-only')
 groups=('psv-toolchain')
-depends=('psv-binutils')
-makedepends=()
+depends=('psv-binutils' 'newlib' 'pthread-embedded')
+makedepends=('psv-gcc-bootstrap')
 optdepends=()
 provides=()
-source=()
-sha256sums=()
-
-prepare() {
-  echo "Nothing to prepare"
-}
+source=("gcc::git+https://github.com/PSVITADEV/psv-gcc.git#branch=gcc-${pkgver}-vita")
+sha256sums=("SKIP")
 
 build() {
-  echo "Nothing to build"
+  cd "gcc"
+
+  TARG_XTRA_OPTS=""
+  if [ "$(uname -s)" -eq "Darwin" ]; then
+    TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-mpc=$(brew --prefix libmpc) --with-system-zlib"
+  fi
+
+  rm -rf build && mkdir build && cd build
+
+  ../configure \
+    --target="arm-vita-eabi" \
+    --prefix="/" \
+    --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
+    --with-native-system-header-dir="/include" \
+    --enable-languages="c,c++" \
+    --disable-shared \
+    --disable-nls \
+    --disable-tls \
+    --disable-multilib \
+    --disable-libstdcxx-pch \
+    --with-newlib \
+    --with-arch="armv7-a" \
+    --with-tune="cortex-a9" \
+    --with-fpu="neon" \
+    --with-float="hard" \
+    --with-mode="thumb" \
+    --with-pkgversion="GNU Tools for ARM Embedded Processors" \
+    --with-host-libstdcxx="-static-libgcc -Wl,-Bstatic,-lstdc++,-Bdynamic -lm" \
+    --with-headers="yes" \
+    --enable-threads="posix" \
+    $TARG_XTRA_OPTS
+
+  make -j $(getconf _NPROCESSORS_ONLN) all
 }
 
 package() {
-  touch "${pkgdir}/${pkgname}"
+  cd gcc/build
+  make DESTDIR="${pkgdir}" install-strip
+
+  cd ..
+  mkdir -m 755 -p "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING.LIB" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING.RUNTIME" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING3" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "COPYING3.LIB" "$pkgdir/share/licenses/$pkgname"
+  install -m 644 "MAINTAINERS" "$pkgdir/share/licenses/$pkgname"
+
+  rm -f "${pkgdir}/share/info/dir"
 }

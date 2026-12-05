@@ -34,8 +34,8 @@ build() {
 
   ../configure \
     --prefix="/" \
-    --target=arm-psv-eabi \
-    --with-sysroot="/psv" \
+    --target="arm-vita-eabi" \
+    --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
     --disable-nls \
     --disable-werror \
     --disable-separate-code \
