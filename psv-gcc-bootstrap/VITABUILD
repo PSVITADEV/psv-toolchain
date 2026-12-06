@@ -34,6 +34,7 @@ build() {
   ../configure \
     --target="arm-vita-eabi" \
     --prefix="/" \
+    --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
     --enable-languages="c" \
     --disable-shared \
     --disable-nls \
