@@ -90,10 +90,12 @@ jobs:
           pkgname="$(psv-makepkg --printsrcinfo --asroot|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
           pkgver="$(psv-makepkg --printsrcinfo --asroot|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
           pkgrel="$(psv-makepkg --printsrcinfo --asroot|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
-          echo "Creating ${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+          archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+          echo "Creating ${archivename}"
           if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
             echo "Package version already exists, using version from repo"
-            cp "${PSVITADEV}/var/cache/pacman/pkg/${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz" ./
+            ls "${PSVITADEV}/var/cache/pacman/pkg/"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
           fi
           yes y | sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress -i
           cd ..
@@ -164,10 +166,12 @@ jobs:
           pkgname="$(psv-makepkg --printsrcinfo|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
           pkgver="$(psv-makepkg --printsrcinfo|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
           pkgrel="$(psv-makepkg --printsrcinfo|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
-          echo "Creating ${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+          archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+          echo "Creating ${archivename}"
           if psv-pacman -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
             echo "Package version already exists, using version from repo"
-            cp "${PSVITADEV}/var/cache/pacman/pkg/${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz" ./
+            ls "${PSVITADEV}/var/cache/pacman/pkg/"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
           fi
           yes y | sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress --asroot -i
           cd ..
