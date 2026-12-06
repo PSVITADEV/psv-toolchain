@@ -125,7 +125,7 @@ jobs:
     - name: Install Mac build dependencies
       if: startsWith(matrix.os, 'macos')
       run: |
-        brew install bash meson gnu-sed libarchive gpgme texinfo gmp mpfr mpc readline
+        brew install bash meson gnu-sed libarchive gpgme texinfo gmp mpfr libmpc readline
 
     - uses: actions/checkout@v6
 
