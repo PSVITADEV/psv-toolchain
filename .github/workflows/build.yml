@@ -96,7 +96,7 @@ jobs:
             echo "Package version ${archivename} already exists, using version from repo"
             cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
           fi
-          sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogress -i
+          yes | sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress -i
           cd ..
         done
 
@@ -170,7 +170,7 @@ jobs:
             echo "Package version ${archivename} already exists, using version from repo"
             cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
           fi
-          sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogress --asroot -i
+          yes | sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress --asroot -i
           cd ..
         done
 
