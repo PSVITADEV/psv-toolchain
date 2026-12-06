@@ -30,6 +30,6 @@ package() {
   mkdir -p "${pkgdir}/arm-vita-eabi"
   cp -r "include" "${pkgdir}/arm-vita-eabi/"
 
-  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/$pkgname"
-  cp LICENSE.md "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "LICENSE.md" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
 }

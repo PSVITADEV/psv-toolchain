@@ -38,6 +38,12 @@ package() {
   mkdir -p "${pkgdir}/arm-vita-eabi/include/bits/"
   VITASDK=${pkgdir} make install
 
-  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/$pkgname"
-  cp ../../COPYING.* ../../README.md "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  cd ../..
+  mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.vita" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "README.md" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "CONTRIBUTORS.ptw32" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "ANNOUNCE" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
 }

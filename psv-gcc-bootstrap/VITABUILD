@@ -55,13 +55,13 @@ package() {
   make DESTDIR="${pkgdir}" install-gcc
 
   cd ..
-  mkdir -m 755 -p "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING.LIB" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING.RUNTIME" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING3" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING3.LIB" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "MAINTAINERS" "$pkgdir/share/licenses/$pkgname"
+  mkdir -m 755 -p "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "COPYING" "${pkgdir}/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.LIB" "${pkgdir}/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.RUNTIME" "${pkgdir}/share/licenses/${pkgname}/"
+  install -m 644 "COPYING3" "${pkgdir}/share/licenses/${pkgname}/"
+  install -m 644 "COPYING3.LIB" "${pkgdir}/share/licenses/${pkgname}/"
+  install -m 644 "MAINTAINERS" "${pkgdir}/share/licenses/${pkgname}/"
 
   rm -f "${pkgdir}/share/info/dir"
 }

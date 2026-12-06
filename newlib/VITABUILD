@@ -53,13 +53,13 @@ package() {
 
   cd ..
   mkdir -m 755 -p "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING.LIBGLOSS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING.NEWLIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING3" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "COPYING3.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
-  install -m 644 "MAINTAINERS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}"
+  install -m 644 "COPYING" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.LIBGLOSS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING.NEWLIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "COPYING3" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname/}"
+  install -m 644 "COPYING3.LIB" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
+  install -m 644 "MAINTAINERS" "${pkgdir}/arm-vita-eabi/share/licenses/${pkgname}/"
 
   # Remove files that pthread-embedded would overwrite
   rm "${pkgdir}/arm-vita-eabi/include/pthread.h"
