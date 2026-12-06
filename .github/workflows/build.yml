@@ -45,6 +45,7 @@ jobs:
     - name: Install Debian build dependencies
       if: startsWith(matrix.os, 'debian')
       run: |
+        export DEBIAN_FRONTEND=noninteractive
         apt-get update
         apt-get install -y wget adduser build-essential pkgconf curl libcurl4 libarchive-tools git sudo libgpgme11 texinfo flex bison libgmp3-dev libmpfr-dev libmpc-dev
         adduser --system --group build
@@ -83,10 +84,19 @@ jobs:
         export PSVITADEV="${PWD}/psvitadev"
         export PATH="${PATH}:${PSVITADEV}/bin"
         chown -R build:build .
+        sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Sy
         for package in ${{ needs.prepare_jobs.outputs.build_list }}; do
           echo "Building package: ${package}"
           cd "${package}"
-          yes y | sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress -i
+          pkgname="$(psv-makepkg --printsrcinfo --asroot|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
+          pkgver="$(psv-makepkg --printsrcinfo --asroot|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
+          pkgrel="$(psv-makepkg --printsrcinfo --asroot|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
+          if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
+            archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+            echo "Package version ${archivename} already exists, using version from repo"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
+          fi
+          sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogress -i
           cd ..
         done
 
@@ -148,10 +158,19 @@ jobs:
       run: |
         export PSVITADEV="${PWD}/psvitadev"
         export PATH="${PATH}:${PSVITADEV}/bin"
+        sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Sy
         for package in ${{ needs.prepare_jobs.outputs.build_list }}; do
           echo "Building package: ${package}"
           cd "${package}"
-          yes y | sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress --asroot -i
+          pkgname="$(psv-makepkg --printsrcinfo|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
+          pkgver="$(psv-makepkg --printsrcinfo|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
+          pkgrel="$(psv-makepkg --printsrcinfo|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
+          if psv-pacman -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
+            archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+            echo "Package version ${archivename} already exists, using version from repo"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
+          fi
+          sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogress --asroot -i
           cd ..
         done
 
