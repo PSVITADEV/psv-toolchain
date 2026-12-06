@@ -12,25 +12,24 @@ arch=(
   "ubuntu_x86_64"
 )
 url="https://github.com/PSVITADEV/psv-binutils-gnu"
-license=('GPL-2.0-only')
+license=(GPL-2.0-or-later GPL-3.0-or-later LGPL-2.0-or-later LGPL-3.0-or-later GFDL-1.3 FSFAP)
 groups=('psv-toolchain')
 depends=()
 makedepends=()
 optdepends=()
 provides=()
-source=(${pkgname}::git+https://github.com/PSVITADEV/psv-binutils-gnu.git#branch=kermit-${pkgver})
+source=("${pkgname}::git+https://github.com/PSVITADEV/psv-binutils-gnu.git#commit=d1fc2a60e9466730139d66c97b98f568f3927847")
 sha256sums=("SKIP")
 
 build() {
   cd "${pkgname}"
 
-  mkdir -p build
-  cd build
-
   TARG_XTRA_OPTS=""
   if [ "$(uname -s)" = "Darwin" ]; then
     TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-system-zlib"
   fi
+
+  rm -rf build && mkdir build && cd build
 
   ../configure \
     --prefix="/" \
@@ -52,12 +51,12 @@ package() {
   make DESTDIR="${pkgdir}" install
 
   cd ..
-  mkdir -m 755 -p "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING.LIB" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING3" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "COPYING3.LIB" "$pkgdir/share/licenses/$pkgname"
-  install -m 644 "MAINTAINERS" "$pkgdir/share/licenses/$pkgname"
+  mkdir -m 755 -p "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "COPYING" "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "COPYING.LIB" "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "COPYING3" "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "COPYING3.LIB" "${pkgdir}/share/licenses/${pkgname}"
+  install -m 644 "MAINTAINERS" "${pkgdir}/share/licenses/${pkgname}"
 
   rm -f "${pkgdir}/share/info/dir"
 }

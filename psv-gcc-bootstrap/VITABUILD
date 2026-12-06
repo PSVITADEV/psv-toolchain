@@ -1,7 +1,7 @@
 pkgname=psv-gcc-bootstrap
 pkgver=16.2.0
 pkgrel=1
-pkgdesc="Binutils and GDB with PS Vita patches applied."
+pkgdesc="First stage build of the PS Vita compiler."
 arch=(
   "alpine_x86_64"
   "debian_x86_64"
@@ -11,14 +11,14 @@ arch=(
   "ubuntu_aarch64"
   "ubuntu_x86_64"
 )
-url="https://github.com/PSVITADEV"
-license=('GPL-2.0-only')
-groups=('psv-toolchain')
+url="https://github.com/PSVITADEV/psv-gcc"
+license=('GPL-3.0-or-later WITH GCC-exception-3.1' GFDL-1.3-or-later)
+groups=()
 depends=('psv-binutils')
 makedepends=()
 optdepends=()
 provides=()
-source=("gcc::git+https://github.com/PSVITADEV/psv-gcc.git#branch=gcc-${pkgver}-vita")
+source=("gcc::git+https://github.com/PSVITADEV/psv-gcc.git#commit=7dc2982a9978f2047fadc89cea21e3757f2a83b3")
 sha256sums=("SKIP")
 
 build() {

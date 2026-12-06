@@ -1,7 +1,7 @@
 pkgname=newlib
-pkgver=20250619
+pkgver=4.6.0
 pkgrel=1
-pkgdesc="C library for PSP."
+pkgdesc="C library for PS Vita."
 arch=(
   "alpine_x86_64"
   "ubuntu_x86_64"
@@ -11,7 +11,7 @@ arch=(
   "macos_x86_64"
   "macos_arm64"
 )
-url="https://PSVITADEV.github.io/"
+url="https://github.com/PSVITADEV/newlib/"
 license=('BSD')
 groups=('psp-toolchain')
 depends=('psv-binutils' 'vita-headers')
