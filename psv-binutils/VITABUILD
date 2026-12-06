@@ -1,6 +1,6 @@
 pkgname=psv-binutils
 pkgver=2.47
-pkgrel=2
+pkgrel=1
 pkgdesc="Binutils and GDB with PS Vita patches applied."
 arch=(
   "alpine_x86_64"
