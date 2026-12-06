@@ -92,7 +92,7 @@ jobs:
           pkgrel="$(psv-makepkg --printsrcinfo --asroot|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
           archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
           echo "Creating ${archivename}"
-          if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
+          if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
             echo "Package version already exists, using version from repo"
             ls "${PSVITADEV}/var/cache/pacman/pkg/"
             cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
@@ -168,7 +168,7 @@ jobs:
           pkgrel="$(psv-makepkg --printsrcinfo|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
           archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
           echo "Creating ${archivename}"
-          if psv-pacman -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
+          if psv-pacman -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
             echo "Package version already exists, using version from repo"
             ls "${PSVITADEV}/var/cache/pacman/pkg/"
             cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
