@@ -28,11 +28,6 @@ sha256sums=(
 build() {
   cd "newlib"
 
-  TARG_XTRA_OPTS=""
-  if [ "$(uname -s)" = "Darwin" ]; then
-    TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-mpc=$(brew --prefix libmpc) --with-system-zlib"
-  fi
-
   rm -rf build && mkdir build && cd build
 
   CFLAGS_FOR_TARGET="-g -O2 -ffunction-sections -fdata-sections" \
