@@ -15,7 +15,7 @@ url="https://github.com/PSVITADEV/pthread-embedded/"
 license=(
   'LGPL-2.1 AND MIT'
 )
-groups=('psp-toolchain')
+groups=('psv-toolchain')
 depends=('psv-binutils' 'newlib')
 makedepends=('psv-gcc-bootstrap')
 optdepends=()

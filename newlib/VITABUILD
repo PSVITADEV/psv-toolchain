@@ -13,7 +13,7 @@ arch=(
 )
 url="https://github.com/PSVITADEV/newlib/"
 license=('BSD')
-groups=('psp-toolchain')
+groups=('psv-toolchain')
 depends=('psv-binutils' 'vita-headers')
 makedepends=('psv-gcc-bootstrap')
 optdepends=()

@@ -13,7 +13,7 @@ arch=(
 )
 url="https://docs.vitasdk.org/"
 license=('MIT')
-groups=('psp-toolchain')
+groups=('psv-toolchain')
 depends=()
 makedepends=()
 optdepends=()
