@@ -40,6 +40,7 @@ build() {
     --disable-separate-code \
     --enable-interwork \
     --enable-plugins \
+    --without-zstd \
     --with-python="no" \
     $TARG_XTRA_OPTS
 
