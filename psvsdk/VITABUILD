@@ -1,5 +1,5 @@
-pkgname=vita-headers
-pkgver=20261111
+pkgname=psvsdk
+pkgver=20261206
 pkgrel=1
 pkgdesc="Stubs for Sony libraries."
 arch=(
@@ -19,7 +19,7 @@ makedepends=()
 optdepends=()
 provides=()
 source=(
-  "git+https://github.com/vitasdk/vita-headers.git#commit=c00157c2abd6dfa05c126e7f2f4efb29e8431ba6"
+  "git+https://github.com/PSVITADEV/psvsdk.git#commit=fbfb0dfd2959e61bd1addcc879500d84af6455cd"
 )
 sha256sums=(
   "SKIP"

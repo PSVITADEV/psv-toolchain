@@ -1,6 +1,6 @@
 pkgname=newlib
 pkgver=4.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="C library for PS Vita."
 arch=(
   "alpine_x86_64"
@@ -14,7 +14,7 @@ arch=(
 url="https://github.com/PSVITADEV/newlib/"
 license=('BSD')
 groups=('psv-toolchain')
-depends=('psv-binutils' 'vita-headers')
+depends=('psv-binutils' 'psvsdk')
 makedepends=('psv-gcc-bootstrap')
 optdepends=()
 provides=()
