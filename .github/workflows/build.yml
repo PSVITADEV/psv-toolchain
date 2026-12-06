@@ -83,9 +83,17 @@ jobs:
         export PSVITADEV="${PWD}/psvitadev"
         export PATH="${PATH}:${PSVITADEV}/bin"
         chown -R build:build .
+        sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Sy
         for package in ${{ needs.prepare_jobs.outputs.build_list }}; do
           echo "Building package: ${package}"
           cd "${package}"
+          pkgname="$(psv-makepkg --printsrcinfo|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
+          pkgver="$(psv-makepkg --printsrcinfo|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
+          pkgrel="$(psv-makepkg --printsrcinfo|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
+          if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
+            echo "Package version already exists, using version from repo"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz" ./
+          fi
           yes y | sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress -i
           cd ..
         done
@@ -148,9 +156,17 @@ jobs:
       run: |
         export PSVITADEV="${PWD}/psvitadev"
         export PATH="${PATH}:${PSVITADEV}/bin"
+        sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Sy
         for package in ${{ needs.prepare_jobs.outputs.build_list }}; do
           echo "Building package: ${package}"
           cd "${package}"
+          pkgname="$(psv-makepkg --printsrcinfo|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
+          pkgver="$(psv-makepkg --printsrcinfo|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
+          pkgrel="$(psv-makepkg --printsrcinfo|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
+          if sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}" 2&> /dev/null; then
+            echo "Package version already exists, using version from repo"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz" ./
+          fi
           yes y | sudo PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noprogress --asroot -i
           cd ..
         done
