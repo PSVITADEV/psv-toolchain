@@ -52,13 +52,13 @@ jobs:
     - name: Install Alpine build dependencies
       if: startsWith(matrix.os, 'alpine')
       run: |
-        apk add wget wget build-base bash pkgconfig libarchive-tools  git sudo fakeroot curl gpgme libarchive texinfo flex bison gmp-dev mpfr-dev readline-dev
+        apk add wget wget build-base bash pkgconfig libarchive-tools  git sudo fakeroot curl gpgme libarchive texinfo flex bison gmp-dev mpfr-dev mpc1-dev readline-dev
         adduser -D -s /bin/bash build
 
     - name: Install Fedora build dependencies
       if: startsWith(matrix.os, 'fedora')
       run: |
-        dnf -y install gcc gcc-c++ meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel readline-devel
+        dnf -y install gcc gcc-c++ meson bsdtar pkgconf git sudo fakeroot curl gpgme texinfo flex bison gmp-devel mpfr-devel libmpc-devel readline-devel
         useradd build
 
     - uses: actions/checkout@v6
@@ -125,7 +125,7 @@ jobs:
     - name: Install Mac build dependencies
       if: startsWith(matrix.os, 'macos')
       run: |
-        brew install bash meson gnu-sed libarchive gpgme texinfo readline
+        brew install bash meson gnu-sed libarchive gpgme texinfo gmp mpfr mpc readline
 
     - uses: actions/checkout@v6
 
