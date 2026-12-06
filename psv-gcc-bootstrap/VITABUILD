@@ -18,6 +18,7 @@ depends=('psv-binutils')
 makedepends=()
 optdepends=()
 provides=()
+conflicts=('psv-gcc')
 source=("gcc::git+https://github.com/PSVITADEV/psv-gcc.git#commit=7666a16cdec6e9a3630831f25a9b07c947ec955e")
 sha256sums=("SKIP")
 
