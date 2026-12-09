@@ -1,6 +1,6 @@
 pkgname=psv-gcc-bootstrap
 pkgver=16.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="First stage build of the PS Vita compiler."
 arch=(
   "alpine_x86_64"

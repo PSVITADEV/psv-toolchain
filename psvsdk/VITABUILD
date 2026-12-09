@@ -1,6 +1,6 @@
 pkgname=psvsdk
 pkgver=20261206
-pkgrel=1
+pkgrel=2
 pkgdesc="Stubs for Sony libraries."
 arch=(
   "alpine_x86_64"

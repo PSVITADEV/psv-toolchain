@@ -1,6 +1,6 @@
 pkgname=psv-gcc
 pkgver=16.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc="C and C++ compiler for PS Vita."
 arch=(
   "alpine_x86_64"

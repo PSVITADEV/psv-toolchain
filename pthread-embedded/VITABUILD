@@ -1,6 +1,6 @@
 pkgname=pthread-embedded
 pkgver=20260813
-pkgrel=1
+pkgrel=2
 pkgdesc="Multi-threading library for PS Vita."
 arch=(
   "alpine_x86_64"

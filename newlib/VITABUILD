@@ -1,6 +1,6 @@
 pkgname=newlib
 pkgver=4.6.0
-pkgrel=2
+pkgrel=3
 pkgdesc="C library for PS Vita."
 arch=(
   "alpine_x86_64"
