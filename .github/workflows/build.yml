@@ -237,7 +237,7 @@ jobs:
           event-type: run_build
 
   docker-build:
-    if: contains(github.ref,'refs/heads/main')
+    if: github.repository_owner == 'PSVITADEV' && github.ref =='refs/heads/main'
     needs: [publish-repo]
     runs-on: ubuntu-latest
 
