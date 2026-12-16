@@ -1,6 +1,6 @@
 pkgname=psv-binutils
 pkgver=2.47
-pkgrel=2
+pkgrel=3
 pkgdesc="Binutils and GDB with PS Vita patches applied."
 arch=(
   "alpine_x86_64"
@@ -32,6 +32,7 @@ build() {
   rm -rf build && mkdir build && cd build
 
   ../configure \
+    LDFLAGS="--static" \
     --prefix="/" \
     --target="arm-vita-eabi" \
     --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
