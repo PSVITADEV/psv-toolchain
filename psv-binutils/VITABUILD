@@ -1,6 +1,6 @@
 pkgname=psv-binutils
 pkgver=2.47
-pkgrel=2
+pkgrel=3
 pkgdesc="Binutils and GDB with PS Vita patches applied."
 arch=(
   "alpine_x86_64"
@@ -14,7 +14,7 @@ arch=(
 url="https://github.com/PSVITADEV/psv-binutils-gnu"
 license=(GPL-2.0-or-later GPL-3.0-or-later LGPL-2.0-or-later LGPL-3.0-or-later GFDL-1.3 FSFAP)
 groups=('psv-toolchain')
-depends=()
+depends=('psv-build-gmp' 'psv-build-mpfr')
 makedepends=()
 optdepends=()
 provides=()
@@ -26,12 +26,13 @@ build() {
 
   TARG_XTRA_OPTS=""
   if [ "$(uname -s)" == "Darwin" ]; then
-    TARG_XTRA_OPTS="--with-gmp=$(brew --prefix gmp) --with-mpfr=$(brew --prefix mpfr) --with-system-zlib"
+    TARG_XTRA_OPTS="--with-system-zlib"
   fi
 
   rm -rf build && mkdir build && cd build
 
   ../configure \
+    LDFLAGS="--static" \
     --prefix="/" \
     --target="arm-vita-eabi" \
     --with-sysroot="${PSVITADEV}/arm-vita-eabi" \
@@ -42,6 +43,8 @@ build() {
     --enable-plugins \
     --without-zstd \
     --with-python="no" \
+    --with-gmp="${PSVITADEV}" \
+    --with-mpfr="${PSVITADEV}" \
     $TARG_XTRA_OPTS
 
   make -j $(getconf _NPROCESSORS_ONLN)
@@ -59,5 +62,5 @@ package() {
   install -m 644 "COPYING3.LIB" "${pkgdir}/share/licenses/${pkgname}/"
   install -m 644 "MAINTAINERS" "${pkgdir}/share/licenses/${pkgname}/"
 
-  rm -f "${pkgdir}/share/info/dir"
+  rm -rf "${pkgdir}/share/doc/"
 }
